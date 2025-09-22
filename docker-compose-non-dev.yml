@@ -28,6 +28,7 @@ x-superset-volumes:
   &superset-volumes # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
   - ./docker:/app/docker
   - superset_home:/app/superset_home
+  - ./superset_config.py:/app/pythonpath/superset_config.py:ro
 
 x-common-build: &common-build
   context: .
@@ -62,6 +63,9 @@ services:
         required: true
       - path: docker/.env-local # optional override
         required: false
+    environment:
+      SUPERSET_ENV: production
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
     build:
       <<: *common-build
     container_name: superset_app
